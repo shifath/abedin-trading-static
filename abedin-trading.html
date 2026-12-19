@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abedin Trading — Machinery Catalogue</title>
+  <link rel="stylesheet" href="assets/css/catalog.css" />
+</head>
+<body data-theme="machinery">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logos/abedin-trading.jpg" alt="Abedin Trading" />
+        <div><div class="brand-name">ABEDIN TRADING</div><div id="store-tagline" class="brand-tag"></div></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">All Stores</a>
+        <a class="active" href="abedin-trading.html">Abedin Trading</a>
+        <a href="sams-stallion.html">Sam's Stallion</a>
+        <a href="satin-trade-int.html">Satin Trade Int.</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="store-banner">
+      <div><h1 id="store-title"></h1><p id="store-desc"></p></div>
+      <a class="btn btn-ghost" href="mailto:abedintrading32@gmail.com?subject=Machinery%20RFQ">Email RFQ Desk</a>
+    </section>
+
+    <div class="toolbar">
+      <input id="search-input" class="search-input" type="search" placeholder="Search SKU, machine type, specs..." />
+      <div id="category-filters" class="filters"></div>
+    </div>
+    <section id="catalog-grid" class="catalog-grid"></section>
+    <section id="contact-strip" class="contact-strip"></section>
+  </main>
+
+  <div id="inquiry-modal" class="modal" onclick="if(event.target===this)closeInquiry()">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Order via Contact</h3><button class="close-btn" onclick="closeInquiry()">&times;</button></div>
+      <p id="inquiry-item-summary" style="color:var(--muted);margin-bottom:0.9rem;font-size:0.9rem;"></p>
+      <div class="field"><label>Your Name</label><input id="inq-name" type="text" /></div>
+      <div class="field"><label>Company / Port</label><input id="inq-company" type="text" /></div>
+      <div class="field"><label>Quantity</label><input id="inq-qty" type="text" /></div>
+      <div class="field"><label>Notes</label><textarea id="inq-notes" rows="2"></textarea></div>
+      <div class="modal-actions">
+        <a id="mailto-link" class="btn" href="#">Send Email Inquiry</a>
+        <a id="whatsapp-link" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp Order</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script>initStorefront("abedin_trading");</script>
+</body>
+</html>

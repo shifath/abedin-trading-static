@@ -1,0 +1,182 @@
+:root {
+  --bg: #0c121d;
+  --surface: #141d2e;
+  --surface-2: #1b273d;
+  --border: #2a3a56;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent-ink: #0b1019;
+  --radius: 10px;
+}
+
+/* Storefront 1: Abedin Trading (Industrial Navy + Gold) */
+[data-theme="machinery"] {
+  --bg: #0a111e;
+  --surface: #111c30;
+  --surface-2: #182742;
+  --border: #293e63;
+  --accent: #f59e0b;
+  --accent-ink: #0b1019;
+}
+
+/* Storefront 2: Sam's Stallion (Athletic Crimson + Crisp Slate) */
+[data-theme="stallion"] {
+  --bg: #0d0f17;
+  --surface: #161926;
+  --surface-2: #202538;
+  --border: #343b57;
+  --accent: #e11d48;
+  --accent-ink: #ffffff;
+}
+
+/* Storefront 3: Satin Trade Int. (Cobalt + Amber/Cyan Trade) */
+[data-theme="sti"] {
+  --bg: #091322;
+  --surface: #0f1f36;
+  --surface-2: #162c4b;
+  --border: #264570;
+  --accent: #38bdf8;
+  --accent-ink: #06131f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Header & Nav */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(10, 17, 30, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0.75rem 0; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text); }
+.brand img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; background: #071330; padding: 2px; }
+.brand-name { font-weight: 800; letter-spacing: 0.04em; font-size: 1.05rem; }
+.brand-tag { font-size: 0.75rem; color: var(--muted); }
+
+.nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+  padding: 0.45rem 0.8rem; border-radius: 7px; border: 1px solid transparent;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface-2); }
+.nav-links a.active { color: var(--accent-ink); background: var(--accent); }
+
+/* Hub Cards */
+.hub-hero { padding: 3rem 0 1.5rem; text-align: center; }
+.hub-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 0.5rem; }
+.hub-hero p { color: var(--muted); max-width: 640px; margin: 0 auto; }
+
+.hub-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem; margin: 2rem 0 2.5rem;
+}
+.hub-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem;
+  text-decoration: none; color: var(--text); transition: transform 0.18s, border-color 0.18s;
+}
+.hub-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.hub-logo-box {
+  height: 92px; border-radius: 8px; background: #071330;
+  display: flex; align-items: center; justify-content: center; padding: 0.75rem;
+}
+.hub-logo-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.pill {
+  align-self: flex-start; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 0.25rem 0.6rem; border-radius: 999px;
+  background: var(--surface-2); color: var(--accent); border: 1px solid var(--border);
+}
+.hub-card p { color: var(--muted); font-size: 0.92rem; flex: 1; }
+.hub-cta { font-weight: 700; color: var(--accent); }
+
+/* Storefront Hero & Controls */
+.store-banner {
+  margin: 1.5rem 0; padding: 1.75rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center;
+}
+.store-banner h1 { font-size: 1.85rem; margin-bottom: 0.25rem; }
+.store-banner p { color: var(--muted); max-width: 680px; }
+
+.toolbar { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+.search-input {
+  flex: 1; min-width: 220px; padding: 0.65rem 0.9rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.filters { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.filter-btn {
+  padding: 0.5rem 0.85rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Product Grid */
+.catalog-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 1.15rem; margin-bottom: 3rem;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.card-media { height: 185px; background: var(--surface-2); position: relative; overflow: hidden; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+.card-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.76rem; color: var(--muted); }
+.card h3 { font-size: 1.05rem; }
+.specs { font-size: 0.84rem; color: var(--muted); }
+.meta-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--border); font-size: 0.86rem;
+}
+.price { font-weight: 800; color: var(--accent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.6rem 0.95rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-ghost { background: var(--surface-2); color: var(--text); }
+
+/* Contact Strip & Footer */
+.contact-strip {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.25rem 1.5rem; margin-bottom: 2.5rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+}
+.contact-strip small { display: block; color: var(--muted); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; }
+.contact-strip a { color: var(--accent); text-decoration: none; }
+
+/* Inquiry Modal */
+.modal {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+  display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
+}
+.modal.open { display: flex; }
+.modal-card {
+  width: 100%; max-width: 480px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem;
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.85rem; }
+.field label { font-size: 0.84rem; color: var(--muted); }
+.field input, .field textarea {
+  padding: 0.6rem 0.75rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-family: inherit;
+}
+.modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }

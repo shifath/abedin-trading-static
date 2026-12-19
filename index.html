@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abedin Trading · Sam's Stallion · Satin Trade Int.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Header Banner -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-logo" onclick="goToHub()" title="Return to Store Selection Hub" style="cursor: pointer;">
+        <span id="header-brand-svg" class="brand-svg-slot">
+          <!-- Default Group Logo -->
+          <img src="assets/logos/abedin-trading.jpg" alt="Abedin Trading Logo">
+        </span>
+        <div>
+          <h1 id="header-brand-title">ABEDIN TRADING</h1>
+          <p class="subtitle" id="header-brand-subtitle">Manufacturer · Importer · Wholesaler</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="store-switcher" id="header-store-switcher">
+          <button class="store-pill" data-store-pill="hub" onclick="selectStore(null)">All Stores</button>
+          <button class="store-pill" data-store-pill="abedin_trading" onclick="selectStore('abedin_trading')">Abedin Trading</button>
+          <button class="store-pill" data-store-pill="sams_stallion" onclick="selectStore('sams_stallion')">Sam's Stallion</button>
+          <button class="store-pill" data-store-pill="satin_trade_int" onclick="selectStore('satin_trade_int')">Satin Trade Int.</button>
+        </div>
+
+        <div class="view-switch-tabs">
+          <button id="tab-storefront" class="nav-tab hidden" onclick="switchView('storefront')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            Catalog
+          </button>
+          <button id="tab-admin" class="nav-tab" onclick="switchView('admin')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Admin Portal
+          </button>
+        </div>
+
+        <button id="cart-drawer-btn" class="cart-btn hidden" onclick="toggleCartDrawer(true)">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span id="cart-btn-label">Cart</span>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="main-container">
+
+    <!-- STORE SELECTION HUB (Landing View at /) -->
+    <section id="view-store-selector" class="view-section active">
+      <div class="hub-hero">
+        <div class="hub-ceo-pill">Adv. SAM ABEDIN · CEO · Manufacturer · Importer · Wholesaler</div>
+        <h2>Select a Storefront</h2>
+        <p>Choose one of our dedicated divisions below to browse catalogs, configure quantities, or place an order.</p>
+      </div>
+
+      <div class="store-hub-grid">
+        <!-- Card 1: Abedin Trading -->
+        <article class="store-hub-card store-hub-abedin" onclick="selectStore('abedin_trading')">
+          <div class="hub-card-logo">
+            <img src="assets/logos/abedin-trading.jpg" alt="Abedin Trading Logo">
+          </div>
+          <span class="hub-store-tag">Industrial Machinery &amp; B2B RFQ</span>
+          <h3>ABEDIN TRADING</h3>
+          <p>Heavy industrial machinery, injection &amp; blow molding lines, construction equipment, feed mills, lifts, and power generators with strict MOQ &amp; Proforma RFQ pricing.</p>
+          <div class="hub-card-footer">
+            <span>6 Machinery Categories</span>
+            <span class="hub-enter-link">Enter Store &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Sam's Stallion -->
+        <article class="store-hub-card store-hub-stallion" onclick="selectStore('sams_stallion')">
+          <div class="hub-card-logo">
+            <img src="assets/logos/sams-stallion.jpg" alt="Sam's Stallion Logo">
+          </div>
+          <span class="hub-store-tag tag-stallion">Sports Goods &amp; Athletic Gear</span>
+          <h3>SAM'S STALLION</h3>
+          <p>Match-grade cricket &amp; football equipment, gym &amp; strength systems, racket sports, team kits, and training accessories with quick direct ordering.</p>
+          <div class="hub-card-footer">
+            <span>6 Sports Categories</span>
+            <span class="hub-enter-link">Enter Store &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Satin Trade Int. -->
+        <article class="store-hub-card store-hub-satin" onclick="selectStore('satin_trade_int')">
+          <div class="hub-card-logo">
+            <img src="assets/logos/satin-trade-int.jpg" alt="Satin Trade Int. Logo">
+          </div>
+          <span class="hub-store-tag tag-satin">Printing, Packaging &amp; Trade</span>
+          <h3>SATIN TRADE INT.</h3>
+          <p>Printing &amp; packaging division (*Business Beyond Borders*): flexo presses, die-cutters, corrugated cartons, thermal labels, foils, inks, and packaging supplies.</p>
+          <div class="hub-card-footer">
+            <span>5 Printing &amp; Packaging Lines</span>
+            <span class="hub-enter-link">Enter Store &rarr;</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Corporate Contact Footer from Business Card -->
+      <footer class="corporate-card-footer">
+        <div class="contact-item">
+          <span class="contact-label">Phone (BD / China)</span>
+          <span>+8801410035399 &nbsp;|&nbsp; +8613150700439 (China)</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:abedintrading32@gmail.com">abedintrading32@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Head Office</span>
+          <span>House: 21, Sector 11, Uttora, Dhaka Bangladesh</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- STOREFRONT VIEW -->
+    <section id="view-storefront" class="view-section">
+      <div class="store-hero">
+        <div class="hero-text">
+          <h2 id="store-hero-title">Industrial Equipment &amp; Heavy Machinery Sourcing</h2>
+          <p id="store-hero-subtitle">Strict MOQ &amp; Batch Step enforcement for direct factory orders. Guaranteed FOB/CIF pricing, lead times, and rigorous spec sheets.</p>
+        </div>
+        <div class="search-filter-bar">
+          <div class="search-box">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search by SKU, product name, specs..." oninput="handleSearchInput()">
+          </div>
+          <div class="db-status-pill" id="db-status-pill">
+            <span class="status-dot"></span>
+            <span id="db-status-text">Connecting to DB...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-tabs" id="category-tabs">
+        <!-- Rendered dynamically per active store -->
+      </div>
+
+      <!-- Catalog Grid -->
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- Dynamic product cards loaded here -->
+      </div>
+    </section>
+
+    <!-- ADMIN / SOURCING PARTNER VIEW -->
+    <section id="view-admin" class="view-section">
+      <!-- Admin Login Gate (shown when unauthenticated) -->
+      <div id="admin-login-gate" class="admin-login-gate">
+        <div class="admin-login-card">
+          <div class="admin-login-badge">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <h2>Sourcing Partner &amp; Admin Portal</h2>
+          <p class="admin-login-subtitle">Authorized personnel only. Sign in to manage catalog FOB pricing, MOQ rules, and incoming Proforma RFQs.</p>
+
+          <div id="admin-login-error" class="admin-login-error hidden" role="alert"></div>
+
+          <form id="admin-login-form" onsubmit="submitAdminLogin(event)">
+            <div class="form-group">
+              <label for="admin-username">Username</label>
+              <input type="text" id="admin-username" autocomplete="username" required placeholder="Enter admin username">
+            </div>
+            <div class="form-group">
+              <label for="admin-password">Password</label>
+              <input type="password" id="admin-password" autocomplete="current-password" required placeholder="Enter admin password">
+            </div>
+            <button type="submit" id="admin-login-submit" class="btn btn-primary admin-login-btn">
+              Sign In to Admin Portal
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Protected Admin Content (shown only when authenticated) -->
+      <div id="admin-portal-content" class="hidden">
+        <div class="admin-header">
+          <div>
+            <h2>Sourcing Partner &amp; Admin Catalog Management</h2>
+            <p>Add new machinery items, adjust FOB pricing, configure MOQ and step increments, and inspect incoming B2B Proforma RFQ orders.</p>
+          </div>
+          <div class="admin-toolbar">
+            <select id="admin-store-select" class="admin-store-select" onchange="handleAdminStoreChange(this.value)">
+              <option value="abedin_trading">Store: Abedin Trading</option>
+              <option value="sams_stallion">Store: Sam's Stallion</option>
+              <option value="satin_trade_int">Store: Satin Trade Int.</option>
+            </select>
+            <span class="admin-user-pill">
+              <span class="status-dot" style="background: var(--success-green);"></span>
+              <span id="admin-username-label">admin</span>
+            </span>
+            <button class="btn btn-secondary" onclick="exportCatalogCsv()">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export Catalog CSV
+            </button>
+            <label class="btn btn-secondary" style="cursor: pointer; margin-bottom: 0;">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Import CSV
+              <input type="file" id="csv-file-input" accept=".csv" style="display: none;" onchange="importCatalogCsv(event)">
+            </label>
+            <button class="btn btn-primary" onclick="openAddMachineModal()">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              + Add Product
+            </button>
+            <button class="btn btn-secondary" onclick="logoutAdmin()">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- Admin Subsections -->
+        <div class="admin-subtabs">
+          <button class="subtab active" onclick="switchAdminSubtab('catalog', this)">Catalog Price &amp; MOQ Management</button>
+          <button class="subtab" onclick="switchAdminSubtab('orders', this)">Submitted Orders &amp; RFQs (<span id="order-count-badge">0</span>)</button>
+        </div>
+
+        <!-- Admin Catalog Table -->
+        <div id="admin-catalog-panel" class="admin-panel active">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>SKU</th>
+                  <th>Product Name &amp; Category</th>
+                  <th>Unit Price (USD)</th>
+                  <th>MOQ (Units)</th>
+                  <th>Step Qty</th>
+                  <th>Lead Time</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-catalog-tbody">
+                <!-- Filled dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Orders & RFQs Panel -->
+        <div id="admin-orders-panel" class="admin-panel">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Store / Ref</th>
+                  <th>Customer / Company</th>
+                  <th>Shipping / Destination</th>
+                  <th>Terms / Type</th>
+                  <th>Subtotal (USD)</th>
+                  <th>Items Ordered</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody">
+                <!-- Filled dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRODUCT MOQ CONFIGURATOR MODAL -->
+  <div id="config-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Configure Machine Order</h3>
+        <button class="close-btn" onclick="closeConfigModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- RFQ / ORDER CART DRAWER -->
+  <div id="cart-drawer" class="drawer-overlay">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 id="cart-drawer-title">Order Cart</h3>
+        <button class="close-btn" onclick="toggleCartDrawer(false)">&times;</button>
+      </div>
+      <div class="drawer-body" id="cart-items-container">
+        <!-- Cart line items -->
+      </div>
+      <div class="drawer-footer">
+        <div class="cart-summary-row">
+          <span>Estimated Subtotal:</span>
+          <span id="cart-subtotal-display" class="highlight-price">$0.00</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="cart-checkout-btn" onclick="openCheckoutModal()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT / ORDER SUBMISSION MODAL -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="checkout-modal-title">Submit Order</h3>
+        <button class="close-btn" onclick="closeCheckoutModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkout-form" onsubmit="submitRfqOrder(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label id="buyer-company-label">Customer / Company Name *</label>
+              <input type="text" id="buyer-company" required placeholder="e.g. Global Industrial Corp Ltd">
+            </div>
+            <div class="form-group">
+              <label id="buyer-email-label">Email Address *</label>
+              <input type="email" id="buyer-email" required placeholder="orders@company.com">
+            </div>
+          </div>
+
+          <!-- B2B RFQ Shipping Fields (Abedin Trading) -->
+          <div id="checkout-rfq-fields" class="form-grid">
+            <div class="form-group">
+              <label>Destination Port *</label>
+              <input type="text" id="destination-port" required placeholder="e.g. Port of Chittagong / Hamburg">
+            </div>
+            <div class="form-group">
+              <label>Incoterms 2020 *</label>
+              <select id="incoterms" required>
+                <option value="FOB">FOB (Free on Board)</option>
+                <option value="CIF">CIF (Cost, Insurance &amp; Freight)</option>
+                <option value="EXW">EXW (Ex Works)</option>
+                <option value="DDP">DDP (Delivered Duty Paid)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Simpler Direct Order Fields (Sam's Stallion & Satin Trade Int.) -->
+          <div id="checkout-direct-fields" class="form-grid hidden">
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="buyer-phone" placeholder="e.g. +8801XXXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label>Delivery Address *</label>
+              <input type="text" id="delivery-address" placeholder="Street, City, Country">
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label id="order-notes-label">Order Notes / Special Instructions</label>
+            <textarea id="order-notes" rows="3" placeholder="Any sizing, packaging, or delivery notes..."></textarea>
+          </div>
+          <div class="checkout-summary-box">
+            <p><strong>Storefront:</strong> <span id="checkout-store-name">Abedin Trading</span></p>
+            <p><strong>Total Line Items:</strong> <span id="checkout-item-count">0</span></p>
+            <p><strong>Estimated Subtotal (USD):</strong> <span id="checkout-subtotal-usd">$0.00</span></p>
+            <p class="disclaimer" id="checkout-disclaimer">Every item is verified against catalog rules and generates a confirmation reference code.</p>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeCheckoutModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="checkout-submit-btn">Place Order Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD PRODUCT MODAL (Admin) -->
+  <div id="add-machine-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add New Product to Catalog</h3>
+        <button class="close-btn" onclick="closeAddMachineModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="add-machine-form" onsubmit="submitNewMachine(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Storefront *</label>
+              <select id="new-store" required onchange="syncAddModalForStore(this.value)">
+                <option value="abedin_trading">Abedin Trading</option>
+                <option value="sams_stallion">Sam's Stallion</option>
+                <option value="satin_trade_int">Satin Trade Int.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>SKU Code *</label>
+              <input type="text" id="new-sku" required placeholder="e.g. APX-IM-400T / SS-CRK-01">
+            </div>
+            <div class="form-group">
+              <label>Product Name *</label>
+              <input type="text" id="new-name" required placeholder="Product title">
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="new-category" required>
+                <!-- Populated dynamically for selected store -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Unit Price (USD) *</label>
+              <input type="number" step="0.01" min="0.01" id="new-price" required placeholder="150.00">
+            </div>
+            <div class="form-group">
+              <label>MOQ (Minimum Order Quantity) *</label>
+              <input type="number" min="1" id="new-moq" value="1" required>
+            </div>
+            <div class="form-group">
+              <label>Step Quantity (Increment) *</label>
+              <input type="number" min="1" id="new-step" value="1" required>
+            </div>
+            <div class="form-group">
+              <label>Lead Time (Weeks)</label>
+              <input type="number" min="1" id="new-lead" value="2">
+            </div>
+            <div class="form-group" id="new-power-group">
+              <label>Power Spec (Machinery)</label>
+              <input type="text" id="new-power" placeholder="37 kW Servo Drive">
+            </div>
+            <div class="form-group" id="new-voltage-group">
+              <label>Voltage Spec (Machinery)</label>
+              <input type="text" id="new-voltage" placeholder="380V / 3P / 50Hz">
+            </div>
+            <div class="form-group full-width">
+              <label>Image URL (Unsplash / CDN)</label>
+              <input type="text" id="new-image" placeholder="https://images.unsplash.com/...">
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>Key Specs (JSON format or summary text)</label>
+            <input type="text" id="new-specs" placeholder='{"Material": "Grade-A", "Grade": "Pro"}' value='{"Quality": "Export Grade"}'>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeAddMachineModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Product to Catalog</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
