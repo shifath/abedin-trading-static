@@ -447,6 +447,20 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    function selectStore(storeKey) {
+      if (!storeKey || storeKey === 'hub') {
+        window.location.href = 'index.html';
+        return;
+      }
+      if (storeKey === 'abedin_trading') {
+        window.location.href = 'abedin-trading.html';
+      } else if (storeKey === 'sams_stallion') {
+        window.location.href = 'sams-stallion.html';
+      } else if (storeKey === 'satin_trade_int') {
+        window.location.href = 'satin-trade-int.html';
+      }
+    }
+  </script>
 </body>
 </html>
