@@ -66,11 +66,7 @@ function renderProducts() {
         <div class="card-top"><span>${item.category}</span><span>${item.sku}</span></div>
         <h3>${item.name}</h3>
         <p class="specs">${item.specs}</p>
-        <div class="meta-row">
-          <div>
-            <div class="price">${item.price}</div>
-            <small style="color:var(--muted)">MOQ: ${item.moq}</small>
-          </div>
+        <div class="meta-row" style="justify-content: flex-end;">
           <button class="btn" onclick="openInquiry('${item.id}')">${cfg.orderLabel}</button>
         </div>
       </div>
@@ -83,8 +79,8 @@ function openInquiry(itemId) {
   if (!selectedItem) return;
   const cfg = STORE_CONFIG[selectedItem.store];
   document.getElementById("inquiry-item-summary").textContent =
-    `${cfg.name} · ${selectedItem.name} (${selectedItem.sku}) — MOQ: ${selectedItem.moq}`;
-  document.getElementById("inq-qty").value = selectedItem.moq;
+    `${cfg.name} · ${selectedItem.name} (${selectedItem.sku})`;
+  document.getElementById("inq-qty").value = "1";
   document.getElementById("inquiry-modal").classList.add("open");
   updateInquiryLinks();
 }
@@ -98,14 +94,14 @@ function updateInquiryLinks() {
   const cfg = STORE_CONFIG[selectedItem.store];
   const name = document.getElementById("inq-name").value.trim() || "Buyer";
   const company = document.getElementById("inq-company").value.trim();
-  const qty = document.getElementById("inq-qty").value.trim() || selectedItem.moq;
+  const qty = document.getElementById("inq-qty").value.trim() || "1 unit";
   const notes = document.getElementById("inq-notes").value.trim();
 
   const subject = encodeURIComponent(`Order Inquiry: ${cfg.name} - ${selectedItem.sku}`);
   const bodyText = [
     `Storefront: ${cfg.name}`,
     `Item: ${selectedItem.name} (${selectedItem.sku})`,
-    `Requested Qty / MOQ: ${qty}`,
+    `Requested Quantity: ${qty}`,
     `Buyer: ${name}${company ? ` (${company})` : ""}`,
     notes ? `Notes: ${notes}` : ""
   ].filter(Boolean).join("\n");
