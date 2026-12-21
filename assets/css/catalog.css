@@ -180,3 +180,61 @@ body {
   background: var(--bg); color: var(--text); font-family: inherit;
 }
 .modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+/* Responsive Mobile Media Queries */
+@media (max-width: 768px) {
+  .topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+  .brand img {
+    height: 36px;
+  }
+  .brand-name {
+    font-size: 0.95rem;
+  }
+  .nav-links {
+    justify-content: center;
+    gap: 0.2rem;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.5rem;
+  }
+  .store-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+  .store-banner h1 {
+    font-size: 1.5rem;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-input {
+    width: 100%;
+  }
+  .filters {
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-strip {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .modal-card {
+    max-width: 100%;
+    margin: 0.75rem;
+    padding: 1.25rem;
+  }
+}
