@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abedin Trading · Sam's Stallion · Satin Trade Int.</title>
+  <title>Abedin Trading Group · All Storefronts</title>
   <link rel="icon" type="image/jpeg" href="assets/logos/abedin-trading.jpg" />
+  <link rel="stylesheet" href="assets/css/catalog.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,44 +13,21 @@
 </head>
 <body>
   <!-- Top Header Banner -->
-  <header class="site-header">
-    <div class="header-container">
-      <div class="brand-logo" onclick="goToHub()" title="Return to Store Selection Hub" style="cursor: pointer;">
-        <span id="header-brand-svg" class="brand-svg-slot">
-          <!-- Default Group Logo -->
-          <img src="assets/logos/abedin-trading.jpg" alt="Abedin Trading Logo">
-        </span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logos/abedin-trading.jpg" alt="Abedin Trading Group" />
         <div>
-          <h1 id="header-brand-title">ABEDIN TRADING</h1>
-          <p class="subtitle" id="header-brand-subtitle">Manufacturer · Importer · Wholesaler</p>
+          <div class="brand-name">ABEDIN TRADING GROUP</div>
+          <div class="brand-tag">Manufacturer · Importer · Wholesaler</div>
         </div>
-      </div>
-
-      <div class="header-actions">
-        <div class="store-switcher" id="header-store-switcher">
-          <button class="store-pill" data-store-pill="hub" onclick="selectStore(null)">All Stores</button>
-          <button class="store-pill" data-store-pill="abedin_trading" onclick="selectStore('abedin_trading')">Abedin Trading</button>
-          <button class="store-pill" data-store-pill="sams_stallion" onclick="selectStore('sams_stallion')">Sam's Stallion</button>
-          <button class="store-pill" data-store-pill="satin_trade_int" onclick="selectStore('satin_trade_int')">Satin Trade Int.</button>
-        </div>
-
-        <div class="view-switch-tabs">
-          <button id="tab-storefront" class="nav-tab hidden" onclick="switchView('storefront')">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-            Catalog
-          </button>
-          <button id="tab-admin" class="nav-tab" onclick="switchView('admin')">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            Admin Portal
-          </button>
-        </div>
-
-        <button id="cart-drawer-btn" class="cart-btn hidden" onclick="toggleCartDrawer(true)">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          <span id="cart-btn-label">Cart</span>
-          <span id="cart-badge" class="cart-badge">0</span>
-        </button>
-      </div>
+      </a>
+      <nav class="nav-links">
+        <a class="active" href="index.html">All Stores</a>
+        <a href="abedin-trading.html">Abedin Trading</a>
+        <a href="sams-stallion.html">Sam's Stallion</a>
+        <a href="satin-trade-int.html">Satin Trade Int.</a>
+      </nav>
     </div>
   </header>
 
