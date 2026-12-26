@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Abedin Trading — Machinery Catalogue</title>
+  <link rel="icon" type="image/jpeg" href="assets/logos/abedin-trading.jpg" />
   <link rel="stylesheet" href="assets/css/catalog.css" />
 </head>
 <body data-theme="machinery">
@@ -47,6 +48,30 @@
       <div class="modal-actions">
         <a id="mailto-link" class="btn" href="#">Send Email Inquiry</a>
         <a id="whatsapp-link" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp Order</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="product-modal" class="modal" onclick="if(event.target===this)closeProductModal()">
+    <div class="modal-card product-modal-card">
+      <div class="modal-head">
+        <h3 id="modal-product-title">Product Gallery</h3>
+        <button class="close-btn" onclick="closeProductModal()">&times;</button>
+      </div>
+      <div class="product-modal-body">
+        <div class="main-preview-wrap">
+          <img id="modal-main-img" src="" alt="Product Preview" />
+        </div>
+        <div id="modal-product-meta" class="product-meta-section">
+          <div class="card-top"><span id="modal-product-cat"></span><span id="modal-product-sku"></span></div>
+          <p id="modal-product-specs" class="specs" style="margin: 0.5rem 0;"></p>
+        </div>
+        <div class="gallery-thumbnails-label"><small>Grouped Models &amp; Photos (Click to Preview)</small></div>
+        <div id="modal-thumbnails" class="gallery-thumbnails"></div>
+      </div>
+      <div class="modal-actions" style="margin-top: 1rem; justify-content: space-between;">
+        <button class="btn btn-ghost" onclick="closeProductModal()">Close</button>
+        <button id="modal-inquiry-btn" class="btn" onclick="openInquiryFromModal()">Request Quote / Order</button>
       </div>
     </div>
   </div>

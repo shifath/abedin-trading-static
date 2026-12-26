@@ -161,7 +161,7 @@ body {
 .contact-strip small { display: block; color: var(--muted); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; }
 .contact-strip a { color: var(--accent); text-decoration: none; }
 
-/* Inquiry Modal */
+/* Inquiry Modal & Product Gallery Modal */
 .modal {
   position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
   display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
@@ -170,6 +170,72 @@ body {
 .modal-card {
   width: 100%; max-width: 480px; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem;
+}
+.product-modal-card {
+  max-width: 620px;
+}
+.main-preview-wrap {
+  width: 100%;
+  height: 260px;
+  background: var(--bg);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border);
+}
+.main-preview-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.gallery-thumbnails-label {
+  margin: 0.5rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.gallery-thumbnails {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+}
+.thumb-item {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: var(--bg);
+  transition: border-color 0.15s;
+}
+.thumb-item.active, .thumb-item:hover {
+  border-color: var(--accent);
+}
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-media {
+  cursor: pointer;
+  position: relative;
+}
+.photo-count-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(12, 18, 29, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
 }
 .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }

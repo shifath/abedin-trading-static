@@ -57,21 +57,70 @@ function renderProducts() {
     return;
   }
 
-  grid.innerHTML = items.map(item => `
-    <article class="card">
-      <div class="card-media">
-        <img src="${item.image}" alt="${item.name}" onerror="this.src='${cfg.logo}';this.style.objectFit='contain';this.style.padding='16px';">
-      </div>
-      <div class="card-body">
-        <div class="card-top"><span>${item.category}</span><span>${item.sku}</span></div>
-        <h3>${item.name}</h3>
-        <p class="specs">${item.specs}</p>
-        <div class="meta-row" style="justify-content: flex-end;">
-          <button class="btn" onclick="openInquiry('${item.id}')">${cfg.orderLabel}</button>
+  grid.innerHTML = items.map(item => {
+    const imageCount = (item.images && item.images.length > 1) ? item.images.length : 0;
+    return `
+      <article class="card">
+        <div class="card-media" onclick="openProductModal('${item.id}')" title="Click to view gallery & grouped models">
+          <img src="${item.image}" alt="${item.name}" onerror="this.src='${cfg.logo}';this.style.objectFit='contain';this.style.padding='16px';">
+          ${imageCount > 1 ? `<span class="photo-count-badge">📷 ${imageCount} Models</span>` : ""}
         </div>
-      </div>
-    </article>
+        <div class="card-body">
+          <div class="card-top"><span>${item.category}</span><span>${item.sku}</span></div>
+          <h3 style="cursor: pointer;" onclick="openProductModal('${item.id}')">${item.name}</h3>
+          <p class="specs">${item.specs}</p>
+          <div class="meta-row" style="justify-content: space-between; align-items: center;">
+            <button class="btn btn-ghost" style="font-size:0.78rem; padding: 0.4rem 0.6rem;" onclick="openProductModal('${item.id}')">View Gallery</button>
+            <button class="btn" onclick="openInquiry('${item.id}')">${cfg.orderLabel}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+let currentProduct = null;
+
+function openProductModal(itemId) {
+  currentProduct = CATALOG_ITEMS.find(i => i.id === itemId);
+  if (!currentProduct) return;
+  const cfg = STORE_CONFIG[currentProduct.store];
+  
+  document.getElementById("modal-product-title").textContent = currentProduct.name;
+  document.getElementById("modal-product-cat").textContent = currentProduct.category;
+  document.getElementById("modal-product-sku").textContent = currentProduct.sku;
+  document.getElementById("modal-product-specs").textContent = currentProduct.specs;
+
+  const images = (currentProduct.images && currentProduct.images.length) ? currentProduct.images : [currentProduct.image];
+  
+  // Set initial main image
+  document.getElementById("modal-main-img").src = images[0];
+
+  // Render thumbnails
+  const thumbContainer = document.getElementById("modal-thumbnails");
+  thumbContainer.innerHTML = images.map((img, idx) => `
+    <div class="thumb-item ${idx === 0 ? "active" : ""}" onclick="switchModalImage('${img}', this)">
+      <img src="${img}" alt="Model ${idx + 1}" onerror="this.src='${cfg.logo}'">
+    </div>
   `).join("");
+
+  document.getElementById("product-modal").classList.add("open");
+}
+
+function switchModalImage(imgSrc, thumbEl) {
+  document.getElementById("modal-main-img").src = imgSrc;
+  document.querySelectorAll(".thumb-item").forEach(el => el.classList.remove("active"));
+  if (thumbEl) thumbEl.classList.add("active");
+}
+
+function closeProductModal() {
+  document.getElementById("product-modal").classList.remove("open");
+}
+
+function openInquiryFromModal() {
+  if (!currentProduct) return;
+  closeProductModal();
+  openInquiry(currentProduct.id);
 }
 
 function openInquiry(itemId) {
