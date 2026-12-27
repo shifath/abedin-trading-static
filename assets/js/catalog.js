@@ -5,12 +5,36 @@ let selectedItem = null;
 function renderContactStrip(targetId) {
   const el = document.getElementById(targetId);
   if (!el) return;
+  const lang = getCurrentLang();
   el.innerHTML = `
-    <div><small>Leadership</small><strong>${CONTACT_INFO.ceo}</strong></div>
-    <div><small>Phone / China</small><span>${CONTACT_INFO.phones}</span></div>
-    <div><small>Email Orders</small><a href="mailto:${CONTACT_INFO.email}">${CONTACT_INFO.email}</a></div>
-    <div><small>Office</small><span>${CONTACT_INFO.address}</span></div>
+    <div><small>${lang === 'zh' ? '领导人' : 'Leadership'}</small><strong>${CONTACT_INFO.ceo}</strong></div>
+    <div><small>${lang === 'zh' ? '电话 / 中国' : 'Phone / China'}</small><span>${CONTACT_INFO.phones}</span></div>
+    <div><small>${lang === 'zh' ? '订单邮箱' : 'Email Orders'}</small><a href="mailto:${CONTACT_INFO.email}">${CONTACT_INFO.email}</a></div>
+    <div><small>${lang === 'zh' ? '办公地址' : 'Office'}</small><span>${lang === 'zh' ? CONTACT_INFO.address_zh : CONTACT_INFO.address}</span></div>
   `;
+}
+
+function updateNavigationAndLangButton() {
+  // Update nav links text if present
+  const navLinks = document.querySelectorAll(".nav-links a");
+  if (navLinks.length >= 4) {
+    navLinks[0].textContent = t('allStores');
+    navLinks[1].textContent = t('abedinTrading');
+    navLinks[2].textContent = t('samsStallion');
+    navLinks[3].textContent = t('satinTradeInt');
+  }
+
+  // Inject or update language toggle button in nav-links
+  const navContainer = document.querySelector(".nav-links");
+  if (navContainer && !document.getElementById("lang-toggle-btn")) {
+    const langBtn = document.createElement("button");
+    langBtn.id = "lang-toggle-btn";
+    langBtn.className = "btn btn-ghost";
+    langBtn.style.cssText = "padding: 0.4rem 0.75rem; font-size: 0.85rem; font-weight: 700; margin-left: 0.4rem; cursor: pointer;";
+    langBtn.innerHTML = `🌐 ${t('langButton')}`;
+    langBtn.onclick = toggleLanguage;
+    navContainer.appendChild(langBtn);
+  }
 }
 
 function initStorefront(storeKey) {
@@ -18,60 +42,93 @@ function initStorefront(storeKey) {
   const cfg = STORE_CONFIG[storeKey];
   if (!cfg) return;
 
-  document.getElementById("store-title").textContent = cfg.heroTitle;
-  document.getElementById("store-desc").textContent = cfg.heroDesc;
-  document.getElementById("store-tagline").textContent = cfg.tagline;
+  updateNavigationAndLangButton();
 
+  document.getElementById("store-title").textContent = getStoreText(storeKey, "heroTitle");
+  document.getElementById("store-desc").textContent = getStoreText(storeKey, "heroDesc");
+  document.getElementById("store-tagline").textContent = getStoreText(storeKey, "tagline");
+
+  // Update search input placeholder
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) {
+    if (storeKey === "abedin_trading") searchInput.placeholder = t('searchPlaceholder');
+    else if (storeKey === "sams_stallion") searchInput.placeholder = t('searchStallion');
+    else if (storeKey === "satin_trade_int") searchInput.placeholder = t('searchSti');
+  }
+
+  const categories = getStoreText(storeKey, "categories");
   const filtersEl = document.getElementById("category-filters");
-  filtersEl.innerHTML = cfg.categories.map(cat =>
-    `<button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
-  ).join("");
+  if (filtersEl && Array.isArray(categories)) {
+    filtersEl.innerHTML = categories.map(cat => {
+      // If activeCategory is "All" or matches translated/english category
+      const isActive = (cat === activeCategory || (activeCategory === "All" && (cat === "All" || cat === "全部")));
+      return `<button class="filter-btn ${isActive ? "active" : ""}" data-cat="${cat}">${cat}</button>`;
+    }).join("");
 
-  filtersEl.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-btn");
-    if (!btn) return;
-    activeCategory = btn.dataset.cat;
-    filtersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCategory));
-    renderProducts();
-  });
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      filtersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCategory));
+      renderProducts();
+    });
+  }
 
-  document.getElementById("search-input").addEventListener("input", renderProducts);
+  if (searchInput) {
+    searchInput.addEventListener("input", renderProducts);
+  }
   renderContactStrip("contact-strip");
   renderProducts();
 }
 
 function renderProducts() {
   const cfg = STORE_CONFIG[currentStoreKey];
-  const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+  const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
   const grid = document.getElementById("catalog-grid");
+  if (!grid) return;
+
+  const categories = getStoreText(currentStoreKey, "categories");
+  const allLabel = categories?.[0] || "All";
 
   const items = CATALOG_ITEMS.filter(item => {
     if (item.store !== currentStoreKey) return false;
-    if (activeCategory !== "All" && item.category !== activeCategory) return false;
+    const itemCat = getItemText(item, "category");
+    if (activeCategory !== allLabel && activeCategory !== "All" && itemCat !== activeCategory && item.category !== activeCategory) return false;
     if (!q) return true;
-    return [item.sku, item.name, item.category, item.specs].some(v => v.toLowerCase().includes(q));
+    const name = getItemText(item, "name").toLowerCase();
+    const specs = getItemText(item, "specs").toLowerCase();
+    const cat = itemCat.toLowerCase();
+    const sku = item.sku.toLowerCase();
+    return [sku, name, cat, specs].some(v => v.includes(q));
   });
 
   if (!items.length) {
-    grid.innerHTML = `<p style="color:var(--muted)">No items match your filter.</p>`;
+    grid.innerHTML = `<p style="color:var(--muted)">${getCurrentLang() === 'zh' ? '没有找到符合条件的产品。' : 'No items match your filter.'}</p>`;
     return;
   }
 
+  const orderBtnLabel = getStoreText(currentStoreKey, "orderLabel");
+  const viewGalleryLabel = t('viewGallery');
+  const modelsLabel = getCurrentLang() === 'zh' ? '个型号' : 'Models';
+
   grid.innerHTML = items.map(item => {
     const imageCount = (item.images && item.images.length > 1) ? item.images.length : 0;
+    const itemName = getItemText(item, "name");
+    const itemCat = getItemText(item, "category");
+    const itemSpecs = getItemText(item, "specs");
     return `
       <article class="card">
         <div class="card-media" onclick="openProductModal('${item.id}')" title="Click to view gallery & grouped models">
-          <img src="${item.image}" alt="${item.name}" onerror="this.src='${cfg.logo}';this.style.objectFit='contain';this.style.padding='16px';">
-          ${imageCount > 1 ? `<span class="photo-count-badge">📷 ${imageCount} Models</span>` : ""}
+          <img src="${item.image}" alt="${itemName}" onerror="this.src='${cfg.logo}';this.style.objectFit='contain';this.style.padding='16px';">
+          ${imageCount > 1 ? `<span class="photo-count-badge">📷 ${imageCount} ${modelsLabel}</span>` : ""}
         </div>
         <div class="card-body">
-          <div class="card-top"><span>${item.category}</span><span>${item.sku}</span></div>
-          <h3 style="cursor: pointer;" onclick="openProductModal('${item.id}')">${item.name}</h3>
-          <p class="specs">${item.specs}</p>
+          <div class="card-top"><span>${itemCat}</span><span>${item.sku}</span></div>
+          <h3 style="cursor: pointer;" onclick="openProductModal('${item.id}')">${itemName}</h3>
+          <p class="specs">${itemSpecs}</p>
           <div class="meta-row" style="justify-content: space-between; align-items: center;">
-            <button class="btn btn-ghost" style="font-size:0.78rem; padding: 0.4rem 0.6rem;" onclick="openProductModal('${item.id}')">View Gallery</button>
-            <button class="btn" onclick="openInquiry('${item.id}')">${cfg.orderLabel}</button>
+            <button class="btn btn-ghost" style="font-size:0.78rem; padding: 0.4rem 0.6rem;" onclick="openProductModal('${item.id}')">${viewGalleryLabel}</button>
+            <button class="btn" onclick="openInquiry('${item.id}')">${orderBtnLabel}</button>
           </div>
         </div>
       </article>
@@ -86,17 +143,15 @@ function openProductModal(itemId) {
   if (!currentProduct) return;
   const cfg = STORE_CONFIG[currentProduct.store];
   
-  document.getElementById("modal-product-title").textContent = currentProduct.name;
-  document.getElementById("modal-product-cat").textContent = currentProduct.category;
+  document.getElementById("modal-product-title").textContent = getItemText(currentProduct, "name");
+  document.getElementById("modal-product-cat").textContent = getItemText(currentProduct, "category");
   document.getElementById("modal-product-sku").textContent = currentProduct.sku;
-  document.getElementById("modal-product-specs").textContent = currentProduct.specs;
+  document.getElementById("modal-product-specs").textContent = getItemText(currentProduct, "specs");
 
   const images = (currentProduct.images && currentProduct.images.length) ? currentProduct.images : [currentProduct.image];
   
-  // Set initial main image
   document.getElementById("modal-main-img").src = images[0];
 
-  // Render thumbnails
   const thumbContainer = document.getElementById("modal-thumbnails");
   thumbContainer.innerHTML = images.map((img, idx) => `
     <div class="thumb-item ${idx === 0 ? "active" : ""}" onclick="switchModalImage('${img}', this)">
@@ -127,8 +182,11 @@ function openInquiry(itemId) {
   selectedItem = CATALOG_ITEMS.find(i => i.id === itemId);
   if (!selectedItem) return;
   const cfg = STORE_CONFIG[selectedItem.store];
+  const storeName = getStoreText(selectedItem.store, "name");
+  const itemName = getItemText(selectedItem, "name");
+
   document.getElementById("inquiry-item-summary").textContent =
-    `${cfg.name} · ${selectedItem.name} (${selectedItem.sku})`;
+    `${storeName} · ${itemName} (${selectedItem.sku})`;
   document.getElementById("inq-qty").value = "1";
   document.getElementById("inquiry-modal").classList.add("open");
   updateInquiryLinks();
@@ -141,15 +199,17 @@ function closeInquiry() {
 function updateInquiryLinks() {
   if (!selectedItem) return;
   const cfg = STORE_CONFIG[selectedItem.store];
+  const storeName = getStoreText(selectedItem.store, "name");
+  const itemName = getItemText(selectedItem, "name");
   const name = document.getElementById("inq-name").value.trim() || "Buyer";
   const company = document.getElementById("inq-company").value.trim();
   const qty = document.getElementById("inq-qty").value.trim() || "1 unit";
   const notes = document.getElementById("inq-notes").value.trim();
 
-  const subject = encodeURIComponent(`Order Inquiry: ${cfg.name} - ${selectedItem.sku}`);
+  const subject = encodeURIComponent(`Order Inquiry: ${storeName} - ${selectedItem.sku}`);
   const bodyText = [
-    `Storefront: ${cfg.name}`,
-    `Item: ${selectedItem.name} (${selectedItem.sku})`,
+    `Storefront: ${storeName}`,
+    `Item: ${itemName} (${selectedItem.sku})`,
     `Requested Quantity: ${qty}`,
     `Buyer: ${name}${company ? ` (${company})` : ""}`,
     notes ? `Notes: ${notes}` : ""

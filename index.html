@@ -426,7 +426,84 @@
     </div>
   </div>
 
+  <script src="assets/js/data.js"></script>
   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const lang = getCurrentLang();
+      
+      // Update nav links
+      const navLinks = document.querySelectorAll(".nav-links a");
+      if (navLinks.length >= 4) {
+        navLinks[0].textContent = t('allStores');
+        navLinks[1].textContent = t('abedinTrading');
+        navLinks[2].textContent = t('samsStallion');
+        navLinks[3].textContent = t('satinTradeInt');
+      }
+
+      // Add language toggle button in nav
+      const navContainer = document.querySelector(".nav-links");
+      if (navContainer && !document.getElementById("lang-toggle-btn")) {
+        const langBtn = document.createElement("button");
+        langBtn.id = "lang-toggle-btn";
+        langBtn.className = "btn btn-ghost";
+        langBtn.style.cssText = "padding: 0.4rem 0.75rem; font-size: 0.85rem; font-weight: 700; margin-left: 0.4rem; cursor: pointer;";
+        langBtn.innerHTML = `🌐 ${t('langButton')}`;
+        langBtn.onclick = toggleLanguage;
+        navContainer.appendChild(langBtn);
+      }
+
+      if (lang === 'zh') {
+        const brandNameEl = document.querySelector(".brand-name");
+        if (brandNameEl) brandNameEl.textContent = t('brandName');
+
+        const brandTagEl = document.querySelector(".brand-tag");
+        if (brandTagEl) brandTagEl.textContent = t('brandTag');
+
+        const ceoPill = document.querySelector(".hub-ceo-pill");
+        if (ceoPill) ceoPill.textContent = t('hubCeoPill');
+
+        const hubHeroH2 = document.querySelector(".hub-hero h2");
+        if (hubHeroH2) hubHeroH2.textContent = t('hubTitle');
+
+        const hubHeroP = document.querySelector(".hub-hero p");
+        if (hubHeroP) hubHeroP.textContent = t('hubDesc');
+
+        // Cards translation
+        const cards = document.querySelectorAll(".store-hub-card");
+        if (cards.length >= 3) {
+          // Card 1: Abedin Trading
+          cards[0].querySelector(".hub-store-tag").textContent = "工业机械与B2B询价";
+          cards[0].querySelector("h3").textContent = "阿贝丁贸易";
+          cards[0].querySelector("p").textContent = "重型工业机械、注塑与吹塑生产线、建筑设备、饲料机、货梯及发电机。";
+          cards[0].querySelector(".hub-card-footer span:first-child").textContent = "6个机械分类";
+          cards[0].querySelector(".hub-enter-link").textContent = "进入店铺 →";
+
+          // Card 2: Sam's Stallion
+          cards[1].querySelector(".hub-store-tag").textContent = "体育用品与运动装备";
+          cards[1].querySelector("h3").textContent = "山姆种马";
+          cards[1].querySelector("p").textContent = "为俱乐部和分销商提供训练手套、护头、速度球和运动服装，支持快捷直接订购。";
+          cards[1].querySelector(".hub-card-footer span:first-child").textContent = "4个运动分类";
+          cards[1].querySelector(".hub-enter-link").textContent = "进入店铺 →";
+
+          // Card 3: Satin Trade Int.
+          cards[2].querySelector(".hub-store-tag").textContent = "一般百货、家居与贸易";
+          cards[2].querySelector("h3").textContent = "萨丁国际贸易";
+          cards[2].querySelector("p").textContent = "家居用品、厨房用具、皮革制品、文具、玩具及全球进口一般百货。";
+          cards[2].querySelector(".hub-card-footer span:first-child").textContent = "5个百货分类";
+          cards[2].querySelector(".hub-enter-link").textContent = "进入店铺 →";
+        }
+
+        // Footer contact
+        const footerItems = document.querySelectorAll(".corporate-card-footer .contact-item");
+        if (footerItems.length >= 3) {
+          footerItems[0].querySelector(".contact-label").textContent = "电话 (孟加拉 / 中国)";
+          footerItems[1].querySelector(".contact-label").textContent = "电子邮箱";
+          footerItems[2].querySelector(".contact-label").textContent = "总部地址";
+          footerItems[2].querySelector("span:last-child").textContent = CONTACT_INFO.address_zh;
+        }
+      }
+    });
+
     function selectStore(storeKey) {
       if (!storeKey || storeKey === 'hub') {
         window.location.href = 'index.html';
