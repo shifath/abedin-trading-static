@@ -89,15 +89,15 @@ const STORE_CONFIG = {
     name: { en: "Abedin Trading", zh: "阿贝丁贸易" },
     tagline: { en: "Industrial Machinery & B2B RFQ", zh: "工业机械与B2B询价" },
     logo: "assets/logos/abedin-trading.jpg",
-    heroTitle: { en: "Industrial Machinery & Plant Equipment", zh: "工业机械与成套厂房设备" },
+    heroTitle: { en: "Industrial Machinery, Power Tools & Plant Equipment", zh: "工业机械、电力工具与成套厂房设备" },
     heroDesc: {
-      en: "Injection & blow molding lines, construction gear, feed mills, cargo lifts, generators, cranes, hoists, pallet trucks, winches, rigging hardware, and jacks. Click any item to view grouped product models and images.",
-      zh: "注塑与吹塑生产线、建筑机械、饲料机、货梯、发电机、起重机、葫芦、托盘车、绞盘、索具五金及千斤顶。点击任意项目可查看分组型号与图片。"
+      en: "Injection & blow molding lines, construction gear, feed mills, cargo lifts, generators, cranes, hoists, pallet trucks, winches, rigging hardware, jacks, power drills, saws, and welding equipment. Click any item to view grouped product models and images.",
+      zh: "注塑与吹塑生产线、建筑机械、饲料机、货梯、发电机、起重机、葫芦、托盘车、绞盘、索具五金、千斤顶、电钻、锯床及电焊设备。点击任意项目可查看分组型号与图片。"
     },
     orderLabel: { en: "Request Quote / Order", zh: "请求报价 / 订购" },
     categories: {
-      en: ["All", "Injection Molding", "Blow Molding", "Construction", "Feed Mill", "Lift", "Generator", "Cranes & Hoists", "Material Handling", "Rigging & Hardware", "Jacks & Trolleys"],
-      zh: ["全部", "注塑机", "吹塑机", "建筑设备", "饲料机械", "升降设备", "发电机", "起重与葫芦", "物料搬运", "索具与五金", "千斤顶与搬运车"]
+      en: ["All", "Injection Molding", "Blow Molding", "Construction", "Feed Mill", "Lift", "Generator", "Cranes & Hoists", "Material Handling", "Rigging & Hardware", "Jacks & Trolleys", "Power Tools & Hardware"],
+      zh: ["全部", "注塑机", "吹塑机", "建筑设备", "饲料机械", "升降设备", "发电机", "起重与葫芦", "物料搬运", "索具与五金", "千斤顶与搬运车", "电力工具与五金"]
     }
   },
   sams_stallion: {
@@ -286,6 +286,49 @@ const CATALOG_ITEMS = [
       "assets/abedin_trading/beam_trolleys.jpg",
       "assets/abedin_trading/cargo_skates_trolleys.jpg",
       "assets/abedin_trading/load_binder.jpg"
+    ]
+  },
+  {
+    id: "at-12", store: "abedin_trading", sku: "AT-TLS-DRL",
+    name: "Professional Power Drills & Precision Screwdrivers Set",
+    name_zh: "专业电钻与精密螺丝刀套装",
+    category: "Power Tools & Hardware",
+    category_zh: "电力工具与五金",
+    specs: "Variable speed · Heavy-duty motor · Multi-bit sets",
+    specs_zh: "无极变速 · 重载电机 · 多头套装",
+    image: "assets/abedin_trading/drills.jpg",
+    images: [
+      "assets/abedin_trading/drills.jpg",
+      "assets/abedin_trading/screwdrivers.jpg"
+    ]
+  },
+  {
+    id: "at-13", store: "abedin_trading", sku: "AT-TLS-SAW",
+    name: "Industrial Circular Saws, Chainsaws & Electric Jigsaws",
+    name_zh: "工业圆盘锯、链锯与电动曲线锯系列",
+    category: "Power Tools & Hardware",
+    category_zh: "电力工具与五金",
+    specs: "4 grouped models · High-speed carbide blades · Precision cutting",
+    specs_zh: "4个组合型号 · 高速硬质合金锯片 · 精密切割",
+    image: "assets/abedin_trading/circular_saw.jpg",
+    images: [
+      "assets/abedin_trading/circular_saw.jpg",
+      "assets/abedin_trading/chainsaw.jpg",
+      "assets/abedin_trading/electric_jigsaw.jpg",
+      "assets/abedin_trading/manual_jigsaw.jpg"
+    ]
+  },
+  {
+    id: "at-14", store: "abedin_trading", sku: "AT-TLS-WLD",
+    name: "Professional Heavy-Duty Welding Tools & Equipment",
+    name_zh: "专业重型电焊工具与设备",
+    category: "Power Tools & Hardware",
+    category_zh: "电力工具与五金",
+    specs: "Inverter technology · Stable arc · Thermal overload protection",
+    specs_zh: "逆变技术 · 电弧稳定 · 热过载保护",
+    image: "assets/abedin_trading/welding_tools.jpg",
+    images: [
+      "assets/abedin_trading/welding_tools.jpg"
     ]
   },
 
