@@ -91,13 +91,13 @@ const STORE_CONFIG = {
     logo: "assets/logos/abedin-trading.jpg",
     heroTitle: { en: "Industrial Machinery, Power Tools & Plant Equipment", zh: "工业机械、电力工具与成套厂房设备" },
     heroDesc: {
-      en: "Injection & blow molding lines, construction gear, feed mills, cargo lifts, generators, cranes, hoists, pallet trucks, winches, rigging hardware, jacks, power drills, saws, and welding equipment. Click any item to view grouped product models and images.",
-      zh: "注塑与吹塑生产线、建筑机械、饲料机、货梯、发电机、起重机、葫芦、托盘车、绞盘、索具五金、千斤顶、电钻、锯床及电焊设备。点击任意项目可查看分组型号与图片。"
+      en: "Injection & blow molding lines, construction gear, feed mills, cargo lifts, generators, cranes, hoists, pallet trucks, winches, rigging hardware, jacks, power drills, saws, welding equipment, electric bikes, solar panels, lithium batteries, and power converters. Click any item to view grouped product models and images.",
+      zh: "注塑与吹塑生产线、建筑机械、饲料机、货梯、发电机、起重机、葫芦、托盘车、绞盘、索具五金、千斤顶、电钻、锯床、电焊设备、电动自行车、太阳能光伏板、锂电池及电源转换器。点击任意项目可查看分组型号与图片。"
     },
     orderLabel: { en: "Request Quote / Order", zh: "请求报价 / 订购" },
     categories: {
-      en: ["All", "Injection Molding", "Blow Molding", "Construction", "Feed Mill", "Lift", "Generator", "Cranes & Hoists", "Material Handling", "Rigging & Hardware", "Jacks & Trolleys", "Power Tools & Hardware"],
-      zh: ["全部", "注塑机", "吹塑机", "建筑设备", "饲料机械", "升降设备", "发电机", "起重与葫芦", "物料搬运", "索具与五金", "千斤顶与搬运车", "电力工具与五金"]
+      en: ["All", "Injection Molding", "Blow Molding", "Construction", "Feed Mill", "Lift", "Generator", "Cranes & Hoists", "Material Handling", "Rigging & Hardware", "Jacks & Trolleys", "Power Tools & Hardware", "Renewable Energy & EVs"],
+      zh: ["全部", "注塑机", "吹塑机", "建筑设备", "饲料机械", "升降设备", "发电机", "起重与葫芦", "物料搬运", "索具与五金", "千斤顶与搬运车", "电力工具与五金", "新能源与电动车"]
     }
   },
   sams_stallion: {
@@ -329,6 +329,61 @@ const CATALOG_ITEMS = [
     image: "assets/abedin_trading/welding_tools.jpg",
     images: [
       "assets/abedin_trading/welding_tools.jpg"
+    ]
+  },
+  {
+    id: "at-15", store: "abedin_trading", sku: "AT-EV-BIKE",
+    name: "Electric Bikes & EV Mobility Collection",
+    name_zh: "电动自行车与新能源电动车系列",
+    category: "Renewable Energy & EVs",
+    category_zh: "新能源与电动车",
+    specs: "3 grouped models · High-capacity battery · Eco-friendly commuter",
+    specs_zh: "3个组合型号 · 大容量电池 · 环保通勤",
+    image: "assets/abedin_trading/ev_bike_1.jpg",
+    images: [
+      "assets/abedin_trading/ev_bike_1.jpg",
+      "assets/abedin_trading/ev_bike_2.jpg",
+      "assets/abedin_trading/ev_bike_3.jpg"
+    ]
+  },
+  {
+    id: "at-16", store: "abedin_trading", sku: "AT-SOL-PANEL",
+    name: "High-Efficiency Solar PV Panels",
+    name_zh: "高效率太阳能光伏板",
+    category: "Renewable Energy & EVs",
+    category_zh: "新能源与电动车",
+    specs: "Monocrystalline · High output power · Weather resistant",
+    specs_zh: "单晶硅 · 高输出功率 · 耐候抗风雪",
+    image: "assets/abedin_trading/solar_panel_1.jpg",
+    images: [
+      "assets/abedin_trading/solar_panel_1.jpg"
+    ]
+  },
+  {
+    id: "at-18", store: "abedin_trading", sku: "AT-LITH-BAT",
+    name: "Advanced Lithium Battery Energy Storage Systems",
+    name_zh: "高级锂电池储能系统",
+    category: "Renewable Energy & EVs",
+    category_zh: "新能源与电动车",
+    specs: "Deep cycle LiFePO4 · Long cycle life · BMS intelligent protection",
+    specs_zh: "深循环磷酸铁锂 · 超长循环寿命 · BMS智能保护",
+    image: "assets/abedin_trading/lithium_battery_1.jpg",
+    images: [
+      "assets/abedin_trading/lithium_battery_1.jpg",
+      "assets/abedin_trading/lithium_battery_2.jpg"
+    ]
+  },
+  {
+    id: "at-17", store: "abedin_trading", sku: "AT-PWR-CNV",
+    name: "Industrial Power Converters & Inverters",
+    name_zh: "工业电源转换器与逆变器",
+    category: "Power Tools & Hardware",
+    category_zh: "电力工具与五金",
+    specs: "Pure sine wave · High surge capacity · Voltage stabilization",
+    specs_zh: "纯正弦波 · 高浪涌容量 · 稳压保护",
+    image: "assets/abedin_trading/converter.jpg",
+    images: [
+      "assets/abedin_trading/converter.jpg"
     ]
   },
 
