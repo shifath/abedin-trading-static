@@ -8,7 +8,7 @@ function renderContactStrip(targetId) {
   const lang = getCurrentLang();
   el.innerHTML = `
     <div><small>${lang === 'zh' ? '领导人' : 'Leadership'}</small><strong>${CONTACT_INFO.ceo}</strong></div>
-    <div><small>${lang === 'zh' ? '电话 / 中国' : 'Phone / China'}</small><span>${CONTACT_INFO.phones}</span></div>
+    <div><small>${lang === 'zh' ? '电话 / 中国' : 'Phone / China'}</small><span><a href="https://wa.me/${CONTACT_INFO.whatsapp}" target="_blank" rel="noopener">+8801410035399</a> &nbsp;|&nbsp; +8613150700439 (China)</span></div>
     <div><small>${lang === 'zh' ? '订单邮箱' : 'Email Orders'}</small><a href="mailto:${CONTACT_INFO.email}">${CONTACT_INFO.email}</a></div>
     <div><small>${lang === 'zh' ? '办公地址' : 'Office'}</small><span>${lang === 'zh' ? CONTACT_INFO.address_zh : CONTACT_INFO.address}</span></div>
   `;
