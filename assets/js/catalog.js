@@ -6,12 +6,13 @@ function renderContactStrip(targetId) {
   const el = document.getElementById(targetId);
   if (!el) return;
   const lang = getCurrentLang();
-  const phoneStr = lang === 'zh'
-    ? `<a href="https://wa.me/${CONTACT_INFO.whatsapp}" target="_blank" rel="noopener">+8801410035399</a> &nbsp;|&nbsp; +8613150700439 (中国)`
-    : `<a href="https://wa.me/${CONTACT_INFO.whatsapp}" target="_blank" rel="noopener">+8801410035399</a> &nbsp;|&nbsp; +8613150700439 (China / 中国)`;
+  const chinaLabel = lang === 'zh' ? '(中国)' : '(China / 中国)';
+  const phoneMarkup = `
+    <span><a href="https://wa.me/${CONTACT_INFO.whatsapp}" target="_blank" rel="noopener">+8801410035399</a> (WhatsApp)<span class="phone-sep"> &nbsp;|&nbsp; </span><span class="china-phone" style="white-space: nowrap;">+8613150700439 ${chinaLabel}</span></span>
+  `;
   el.innerHTML = `
     <div><small>${lang === 'zh' ? '领导人' : 'Leadership'}</small><strong>${CONTACT_INFO.ceo}</strong></div>
-    <div><small>${lang === 'zh' ? '电话 / 中国' : 'Phone / China'}</small><span style="white-space: nowrap;">${phoneStr}</span></div>
+    <div><small>${lang === 'zh' ? '电话 / 中国' : 'Phone / China'}</small>${phoneMarkup}</div>
     <div><small>${lang === 'zh' ? '订单邮箱' : 'Email Orders'}</small><a href="mailto:${CONTACT_INFO.email}">${CONTACT_INFO.email}</a></div>
     <div><small>${lang === 'zh' ? '办公地址' : 'Office'}</small><span>${lang === 'zh' ? CONTACT_INFO.address_zh : CONTACT_INFO.address}</span></div>
   `;

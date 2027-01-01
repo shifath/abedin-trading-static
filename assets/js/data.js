@@ -1,6 +1,6 @@
 const CONTACT_INFO = {
   ceo: "Adv. Sam Abedin",
-  phones: "+8801410035399 | +8613150700439 (China / 中国)",
+  phones: "+8801410035399 (WhatsApp) | +8613150700439 (China / 中国)",
   whatsapp: "8801410035399",
   email: "abedintrading32@gmail.com",
   address: "House: 21, Sector 11, Uttara, Dhaka, Bangladesh",
