@@ -90,7 +90,7 @@
       <footer class="corporate-card-footer">
         <div class="contact-item">
           <span class="contact-label">Phone (BD / China)</span>
-          <span><a href="https://wa.me/8801410035399" target="_blank" rel="noopener">+8801410035399</a> &nbsp;|&nbsp; +8613150700439 (China)</span>
+          <span style="white-space: nowrap;"><a href="https://wa.me/8801410035399" target="_blank" rel="noopener">+8801410035399</a> &nbsp;|&nbsp; +8613150700439 (China / 中国)</span>
         </div>
         <div class="contact-item">
           <span class="contact-label">Email</span>
@@ -98,7 +98,7 @@
         </div>
         <div class="contact-item">
           <span class="contact-label">Head Office</span>
-          <span>House: 21, Sector 11, Uttora, Dhaka Bangladesh</span>
+          <span>House: 21, Sector 11, Uttara, Dhaka Bangladesh</span>
         </div>
       </footer>
     </section>
@@ -497,6 +497,8 @@
         const footerItems = document.querySelectorAll(".corporate-card-footer .contact-item");
         if (footerItems.length >= 3) {
           footerItems[0].querySelector(".contact-label").textContent = "电话 (孟加拉 / 中国)";
+          footerItems[0].querySelector("span:last-child").innerHTML = `<a href="https://wa.me/8801410035399" target="_blank" rel="noopener">+8801410035399</a> &nbsp;|&nbsp; +8613150700439 (中国)`;
+          footerItems[0].querySelector("span:last-child").style.whiteSpace = "nowrap";
           footerItems[1].querySelector(".contact-label").textContent = "电子邮箱";
           footerItems[2].querySelector(".contact-label").textContent = "总部地址";
           footerItems[2].querySelector("span:last-child").textContent = CONTACT_INFO.address_zh;
